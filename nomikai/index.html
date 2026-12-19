@@ -13,18 +13,19 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;min-height:100svh;background:var(--bg);color:var(--ink);font:16px/1.5 "M PLUS Rounded 1c",system-ui,sans-serif;overflow-x:clip;
   background-image:radial-gradient(circle at 10% 10%,#ff8a3d55 0,transparent 24%),radial-gradient(circle at 90% 8%,#ff8a3d44 0,transparent 22%),repeating-linear-gradient(90deg,#0000 0 46px,#0001 46px 48px)}
-header{display:flex;align-items:center;justify-content:center;gap:14px;padding:12px 16px 0;flex-wrap:wrap}
-h1{font:400 clamp(32px,5vw,48px)/1.05 "Dela Gothic One",sans-serif;margin:0;color:var(--acc);text-shadow:0 3px 0 #5a0d14,0 0 24px #ffb30066}
-.sub{width:100%;text-align:center;margin:2px 0 0;color:var(--mut);font-size:15px}
-.lantern{width:28px;height:40px;border-radius:50%/46%;background:radial-gradient(circle at 40% 40%,#ff6a4d,#d3172a 70%);box-shadow:0 0 18px #ff5a3c99;position:relative;flex:none}
-.lantern::before,.lantern::after{content:"";position:absolute;left:7px;right:7px;height:5px;background:#1b0a06;border-radius:2px}
-.lantern::before{top:-3px}.lantern::after{bottom:-3px}
+header{display:flex;align-items:baseline;justify-content:center;gap:4px 12px;padding:8px 16px 0;flex-wrap:wrap}
+h1{font:400 clamp(26px,4vw,34px)/1.05 "Dela Gothic One",sans-serif;margin:0;color:var(--acc);text-shadow:0 3px 0 #5a0d14,0 0 24px #ffb30066}
+.sub{margin:0;color:var(--mut);font-size:14px}
 main{max-width:1240px;margin:0 auto;padding:12px 16px 20px;display:grid;gap:14px}
 .stage{position:relative;border-radius:16px;overflow:hidden;background:#1a0c07;box-shadow:inset 0 0 0 3px #6b3f27,0 10px 30px #0006}
-.now{position:absolute;left:12px;top:12px;right:12px;display:flex;align-items:center;gap:12px;pointer-events:none}
-.now b{font:400 clamp(26px,4vw,40px)/1 "Dela Gothic One",sans-serif;color:var(--acc);flex:none}
-.now span{font:800 clamp(15px,2vw,20px)/1.35 "M PLUS Rounded 1c",sans-serif;background:#000a;border-radius:10px;padding:4px 12px}
-canvas{display:block;width:100%;height:min(72svh,calc(100vw * .62),680px)}
+.now{position:absolute;left:16px;top:12px;right:16px;display:grid;gap:8px;justify-items:start;pointer-events:none}
+.now b{font:400 clamp(44px,8vw,84px)/1 "Dela Gothic One",sans-serif;color:var(--acc);text-shadow:0 3px 0 #000a}
+.now span{font:800 clamp(15px,2.2vw,22px)/1.35 "M PLUS Rounded 1c",sans-serif;background:#000b;border-radius:10px;padding:4px 12px}
+.prog{width:min(100%,520px);height:8px;margin-bottom:20px;border-radius:4px;background:#ffffff26;position:relative}
+.prog i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--acc);transition:width .6s}
+.prog small{position:absolute;top:10px;font-size:13px;color:var(--mut);transform:translateX(-50%)}
+.hint{text-align:center;margin:-4px 0 0;font-size:14px;color:var(--mut)}
+canvas{display:block;width:100%;height:min(64svh,calc(100vw * .56),620px)}
 .ov{position:absolute;inset:0;background:#140a06e6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:16px}
 .ov[hidden]{display:none}
 .ov h2{font:400 clamp(28px,4.5vw,44px)/1.1 "Dela Gothic One",sans-serif;margin:0;color:var(--acc)}
@@ -33,7 +34,7 @@ canvas{display:block;width:100%;height:min(72svh,calc(100vw * .62),680px)}
 .cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:start}
 .pane{background:var(--pane);border-radius:14px;padding:12px 14px}
 h3{font:800 15px/1.3 "M PLUS Rounded 1c",sans-serif;margin:0 0 8px;color:var(--mut)}
-.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.5em;align-items:center;gap:8px;font-size:15px;margin-bottom:7px}
+.row{display:grid;grid-template-columns:8.6em minmax(0,1fr) 2.5em;align-items:center;gap:8px;font-size:15px;margin-bottom:7px}
 .row .bar{height:18px;border-radius:9px;background:#0003;overflow:hidden}
 .row .bar i{display:block;height:100%;border-radius:9px;transition:width .5s}
 .row b{text-align:end}
@@ -55,19 +56,19 @@ button{font:800 15px "M PLUS Rounded 1c",sans-serif;color:#3a1206;background:#ff
 button:active{transform:translateY(2px);box-shadow:0 1px 0 #0004}
 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .note{font-size:13px;color:var(--mut);margin:0}
-@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}canvas{height:min(70svh,calc(100vw * 1.15))}}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}canvas{height:min(66svh,calc(100vw * 1.2))}}
 @media(prefers-reduced-motion:reduce){.row .bar i{transition:none}.tl{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header>
-  <div class="lantern"></div><h1>nomikai</h1><div class="lantern"></div>
+  <h1>nomikai</h1>
   <p class="sub">職場の飲み会、今夜の注文履歴をそのまま再生</p>
 </header>
 <main>
   <div class="stage">
     <canvas id="cv" aria-label="注文したものが上から落ちてきて14人が飲み食いするアニメーション"></canvas>
-    <div class="now"><b id="clock">19:22</b><span id="what">ボリュームコース ×14</span></div>
+    <div class="now"><b id="clock">19:22</b><div class="prog" id="prog"><i id="pf"></i></div><span id="what">ボリュームコース ×14</span></div>
     <div class="ov" id="ov" hidden>
       <h2>お開き!今夜の集計</h2>
       <div class="big" id="ovBig"></div>
@@ -75,6 +76,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       <p id="ovC"></p>
     </div>
   </div>
+  <p class="hint">↓ 下に、飲んだ数の集計と注文タイムラインがあるよ</p>
   <div class="cols">
     <section class="pane">
       <h3>ここまでに飲んだもの</h3>
@@ -243,10 +245,6 @@ function person(s){
 // ---------- scene ----------
 function drawBg(){
   const g=c.createLinearGradient(0,0,0,VH);g.addColorStop(0,'#2a120b');g.addColorStop(1,'#140806');c.fillStyle=g;c.fillRect(0,0,VW,VH);
-  for(let i=0;i<5;i++){const x=(i+.5)*VW/5,y=VH*.2;
-    const gg=c.createRadialGradient(x,y,4,x,y,80);gg.addColorStop(0,'#ff5a3c33');gg.addColorStop(1,'#ff5a3c00');c.fillStyle=gg;c.fillRect(x-80,y-80,160,160);
-    c.fillStyle='#0008';c.fillRect(x-1,0,2,y-24);c.fillStyle='#c81d2c';c.beginPath();c.ellipse(x,y,16,22,0,0,7);c.fill();
-    c.fillStyle='#1b0a06';c.fillRect(x-10,y-25,20,5);c.fillRect(x-10,y+20,20,5)}
 }
 const sizeFor=s=>Math.min(VW/7*.6,s.rowH*.5,96);
 function targetsFor(k,n){
@@ -256,10 +254,15 @@ function targetsFor(k,n){
   if(k==='water')return pool.sort((a,b)=>b.drinks-a.drinks||Math.random()-.5).slice(0,n).map(s=>s.i);
   return pool.sort((a,b)=>(a.drinks+a.pend)-(b.drinks+b.pend)||Math.random()-.5).slice(0,n).map(s=>s.i);
 }
+const T0=19*60+22,T1=20*60+51,tmin=t=>{const[h,m]=t.split(':');return h*60+ +m};
+$('prog').insertAdjacentHTML('beforeend',['19:30','20:00','20:30'].map(t=>`<small style="left:${(tmin(t)-T0)/(T1-T0)*100}%">${t}</small>`).join(''));
+function setClock(t){$('clock').textContent=t;$('pf').style.width=(tmin(t)-T0)/(T1-T0)*100+'%'}
+let hero=null;
 function spawnEvent(e){
   const real=/^\d/.test(e.t);
-  mark(ei-1);if(real)$('clock').textContent=e.t;$('what').textContent=(real?'':e.t+':')+e.w;
-  let d=0;
+  mark(ei-1);if(real)setClock(e.t);$('what').textContent=real?e.w:'コース料理:'+e.w;
+  const food=e.it.length&&e.it[0][1]===N;if(food)hero={k:e.it[0][0],name:e.w.replace(/ ×14$/,''),t:0};
+  let d=food?1500:0;
   for(const[k,n,brand]of e.it)for(const i of targetsFor(k,n)){const s=seats[i];if(ALC.has(k))s.pend++;
     items.push({k,seat:i,brand,x:s.x+(Math.random()-.5)*s.r*.4,y:-60-Math.random()*40,vy:0,state:'wait',t:-d,food:n===N,sz:sizeFor(s),sc:1,tm:e.t,tag:n===N?'':(NAME[k]||'').replace('{b}',brand||'')});d+=n===N?45:160}
 }
@@ -279,6 +282,7 @@ function step(dt){
   items=items.filter(it=>it.state!=='done');
   seats.forEach(s=>s.mouth=Math.max(0,s.mouth-dt));
   pops.forEach(p=>p.t+=dt);pops=pops.filter(p=>p.t<1100);
+  if(hero&&(hero.t+=dt)>2200)hero=null;
   if(!items.length){wait-=dt;if(wait<=0){if(ei<EV.length){const e=EV[ei++];spawnEvent(e);wait=/^\d/.test(e.t)?1800:900}else summary()}}
 }
 function render(){
@@ -293,6 +297,12 @@ function render(){
     const f=Math.max(13,Math.min(16,VW/70));c.font=`800 ${f}px "M PLUS Rounded 1c",sans-serif`;
     const w=Math.max(c.measureText(it.tag).width,c.measureText(it.tm).width)+14,h=f*2.5,x=Math.min(VW-w/2-2,Math.max(w/2+2,it.x)),y=it.y-it.sz*.55-h/2;
     c.fillStyle='#000c';rr(x-w/2,y-h/2,w,h,8);c.fill();c.fillStyle='#ffd23f';c.fillText(it.tm,x,y-f*.6);c.fillStyle='#fff';c.fillText(it.tag,x,y+f*.6)}
+  if(hero){const t=hero.t,a=Math.min(1,t/250,(2200-t)/400),k=.6+.4*Math.min(1,t/300),S=Math.min(VW*.42,VH*.5);
+    c.globalAlpha=Math.max(0,a);c.fillStyle='#0009';c.fillRect(0,0,VW,VH);
+    const g=c.createRadialGradient(VW/2,VH*.5,10,VW/2,VH*.5,S);g.addColorStop(0,'#ffd23f55');g.addColorStop(1,'#ffd23f00');c.fillStyle=g;c.fillRect(0,0,VW,VH);
+    sprite(hero.k,VW/2,VH*.5,S*k);
+    const f=Math.max(20,Math.min(40,VW/24));c.font=`400 ${f}px "Dela Gothic One",sans-serif`;c.textAlign='center';c.textBaseline='middle';
+    c.lineWidth=6;c.strokeStyle='#3a0a0a';c.strokeText(hero.name,VW/2,VH*.5+S*.55*k);c.fillStyle='#fff';c.fillText(hero.name,VW/2,VH*.5+S*.55*k);c.globalAlpha=1}
   c.font=`800 ${Math.max(14,VW/60)}px "M PLUS Rounded 1c",sans-serif`;c.textAlign='center';c.textBaseline='alphabetic';c.lineWidth=4;c.strokeStyle='#3a0a0a';
   for(const p of pops){c.globalAlpha=Math.max(0,1-p.t/1100);const y=p.y-p.t*.03;c.strokeText(p.txt,p.x,y);c.fillStyle='#fff';c.fillText(p.txt,p.x,y)}
   c.globalAlpha=1;
@@ -314,7 +324,7 @@ function mark(i){
 }
 function jumpTo(i){
   restart();
-  for(let j=0;j<i;j++){const e=EV[j];if(/^\d/.test(e.t))$('clock').textContent=e.t;
+  for(let j=0;j<i;j++){const e=EV[j];if(/^\d/.test(e.t))setClock(e.t);
     for(const[k,n]of e.it)for(const q of targetsFor(k,n)){const s=seats[q];
       if(ALC.has(k)){s.drinks++;add(k)}else if(n===N)add('food');else if(k!=='mystery')add(k)}}
   ei=i;wait=200;mark(i);
@@ -326,7 +336,7 @@ function summary(){
   $('ovP').textContent=`アルコール合計 ${alc}杯、14人でひとりあたり約${(alc/N).toFixed(1)}杯。お冷は${cnt.water||0}杯。(注文履歴のスクショから数えた分)`;
   $('ov').hidden=false;
 }
-function restart(){makeSeats();layout();items=[];pops=[];cnt={};ei=0;wait=600;phase='play';$('ov').hidden=true;$('clock').textContent='19:22';mark(0);updTally()}
+function restart(){makeSeats();layout();items=[];pops=[];cnt={};ei=0;wait=600;phase='play';$('ov').hidden=true;setClock('19:22');hero=null;mark(0);updTally()}
 $('spd').onclick=()=>{spdI=(spdI+1)%SPEEDS.length;$('spd').textContent='速さ: '+SPEEDS[spdI][0]};
 $('fs').onclick=()=>{const d=document;(d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen?.())?.catch?.(()=>{})};
 $('re').onclick=restart;
