@@ -19,8 +19,17 @@ h1{font:400 clamp(26px,4vw,34px)/1.05 "Dela Gothic One",sans-serif;margin:0;colo
 main{max-width:1240px;margin:0 auto;padding:12px 16px 20px;display:grid;gap:14px}
 .stage{position:relative;border-radius:16px;overflow:hidden;background:#1a0c07;box-shadow:inset 0 0 0 3px #6b3f27,0 10px 30px #0006}
 .now{position:absolute;left:16px;top:12px;right:16px;display:grid;gap:8px;justify-items:start;pointer-events:none}
-.now b{font:400 clamp(44px,8vw,84px)/1 "Dela Gothic One",sans-serif;color:var(--acc);text-shadow:0 3px 0 #000a}
-.now span{font:800 clamp(15px,2.2vw,22px)/1.35 "M PLUS Rounded 1c",sans-serif;background:#000b;border-radius:10px;padding:4px 12px}
+.now b{font:400 clamp(40px,8vw,84px)/1 "Dela Gothic One",sans-serif;color:var(--acc);text-shadow:0 3px 0 #000a}
+.top{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
+#ana{width:clamp(48px,7vw,80px);height:auto;flex:none;filter:drop-shadow(0 3px 0 #000a)}
+#ana line{transition:transform .6s}
+.tc{display:flex;gap:8px;align-items:center;pointer-events:auto}
+.tc select{font:800 15px "M PLUS Rounded 1c",sans-serif;color:#3a1206;background:#ffffffd8;border:0;border-radius:12px;min-height:44px;padding:0 10px}
+.tc select:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#ff{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#ff.on{background:var(--acc)}
+@media(max-width:600px){#ff span{display:none}}
+#what{font:800 clamp(15px,2.2vw,22px)/1.35 "M PLUS Rounded 1c",sans-serif;background:#000b;border-radius:10px;padding:4px 12px}
 .prog{width:min(100%,520px);height:8px;margin-bottom:20px;border-radius:4px;background:#ffffff26;position:relative}
 .prog i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--acc);transition:width .6s}
 .prog small{position:absolute;top:10px;font-size:13px;color:var(--mut);transform:translateX(-50%)}
@@ -70,7 +79,13 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <main>
   <div class="stage">
     <canvas id="cv" aria-label="注文したものが上から落ちてきて14人が飲み食いするアニメーション"></canvas>
-    <div class="now"><b id="clock">19:22</b><div class="prog" id="prog"><i id="pf"></i></div><span id="what">ボリュームコース ×14</span></div>
+    <div class="now"><div class="top">
+      <svg id="ana" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="46" fill="#fff6e6" stroke="#ffd23f" stroke-width="6"/><g id="ticks"></g>
+        <line id="hh" y2="-23" stroke="#3a1206" stroke-width="7" stroke-linecap="round"/><line id="mh" y2="-35" stroke="#9e1b25" stroke-width="4.5" stroke-linecap="round"/><circle r="4.5" fill="#3a1206"/></svg>
+      <b id="clock">19:22</b>
+      <div class="tc"><select id="spd" aria-label="再生の速さ"><option value="0">まったり</option><option value="1" selected>ふつう</option><option value="2">はやい</option></select>
+        <button id="ff" aria-label="押している間だけ早送り">▶▶<span> 押してる間 早送り</span></button></div>
+    </div><div class="prog" id="prog"><i id="pf"></i></div><span id="what">ボリュームコース ×14</span></div>
     <div class="ov" id="ov" hidden>
       <h2>お開き!今夜の集計</h2>
       <p class="thanks">企画してくださった方、ありがとうございます!</p>
@@ -92,7 +107,6 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     </section>
   </div>
   <div class="ctrl">
-    <button id="spd">速さ: ふつう</button>
     <button id="fs">全画面</button>
     <button id="re">最初から</button>
   </div>
@@ -262,7 +276,8 @@ function targetsFor(k,n){
 }
 const T0=19*60+22,T1=20*60+51,tmin=t=>{const[h,m]=t.split(':');return h*60+ +m};
 $('prog').insertAdjacentHTML('beforeend',['19:30','20:00','20:30'].map(t=>`<small style="left:${(tmin(t)-T0)/(T1-T0)*100}%">${t}</small>`).join(''));
-function setClock(t){$('clock').textContent=t;$('pf').style.width=(tmin(t)-T0)/(T1-T0)*100+'%'}
+$('ticks').innerHTML=[...Array(12)].map((_,i)=>`<line y1="-40" y2="${i%3?-36:-32}" stroke="#3a1206" stroke-width="${i%3?2:3.5}" transform="rotate(${i*30})"/>`).join('');
+function setClock(t){$('clock').textContent=t;const m=tmin(t);$('hh').style.transform=`rotate(${(m%720)/2}deg)`;$('mh').style.transform=`rotate(${(m%60)*6}deg)`;$('pf').style.width=(tmin(t)-T0)/(T1-T0)*100+'%'}
 let hero=null;
 function spawnEvent(e){
   const real=/^\d/.test(e.t);
@@ -273,8 +288,8 @@ function spawnEvent(e){
     items.push({k,seat:i,brand,x:s.x+(Math.random()-.5)*s.r*.4,y:-60-Math.random()*40,vy:0,state:'wait',t:-d,food:n===N,sz:sizeFor(s),sc:1,tm:e.t,tag:n===N?'':(NAME[k]||'').replace('{b}',brand||'')});d+=n===N?45:160}
 }
 function step(dt){
-  if(phase==='summary'){ovT-=dt;$('ovC').textContent=`もう一回最初から… ${Math.max(0,Math.ceil(ovT/1000))}`;if(ovT<=0)restart();return}
-  dt*=SPEEDS[spdI][1];
+  if(phase==='summary')return;
+  dt*=SPEEDS[spdI][1]*(ff?5:1);
   for(const it of items){const s=seats[it.seat];it.sz=sizeFor(s);it.t+=dt;
     if(it.state==='wait'){if(it.t>=0)it.state='fall'}
     else if(it.state==='fall'){it.vy+=dt*.0016*VH/500;it.y+=it.vy*dt;const land=s.ty+s.rowH*.12-it.sz*.3;if(it.y>=land){it.y=land;it.state='sit';it.t=0}}
@@ -342,14 +357,20 @@ function jumpTo(i){
   ei=i;wait=200;mark(i);
 }
 function summary(){
-  phase='summary';ovT=14000;
+  phase='summary';ff=false;$('ff').classList.remove('on');$('ovC').textContent='もう一回見るときは、下の「最初から」ボタンからどうぞ';
   const beer=cnt.beer||0,alc=[...ALC].reduce((a,k)=>a+(cnt[k]||0),0);
   $('ovBig').textContent=`生ビール ${beer}杯`;
   $('ovP').textContent=`アルコール合計 ${alc}杯、14人でひとりあたり約${(alc/N).toFixed(1)}杯。お冷は${cnt.water||0}杯。(注文履歴のスクショから数えた分)`;
   $('ov').hidden=false;
 }
 function restart(){makeSeats();layout();items=[];pops=[];cnt={};ei=0;wait=600;phase='play';$('ov').hidden=true;setClock('19:22');hero=null;mark(0);updTally()}
-$('spd').onclick=()=>{spdI=(spdI+1)%SPEEDS.length;$('spd').textContent='速さ: '+SPEEDS[spdI][0]};
+$('spd').onchange=e=>{spdI=+e.target.value};
+let ff=false;const ffb=$('ff'),ffOn=v=>{ff=v;ffb.classList.toggle('on',v)};
+ffb.addEventListener('pointerdown',e=>{e.preventDefault();ffb.setPointerCapture?.(e.pointerId);ffOn(true)});
+for(const ev of['pointerup','pointercancel','lostpointercapture'])ffb.addEventListener(ev,()=>ffOn(false));
+ffb.addEventListener('contextmenu',e=>e.preventDefault());
+ffb.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();ffOn(true)}});
+ffb.addEventListener('keyup',()=>ffOn(false));ffb.addEventListener('blur',()=>ffOn(false));
 $('fs').onclick=()=>{const d=document;(d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen?.())?.catch?.(()=>{})};
 $('re').onclick=restart;
 
