@@ -30,6 +30,7 @@ canvas{display:block;width:100%;height:min(64svh,calc(100vw * .56),620px)}
 .ov[hidden]{display:none}
 .ov h2{font:400 clamp(28px,4.5vw,44px)/1.1 "Dela Gothic One",sans-serif;margin:0;color:var(--acc)}
 .big{font:400 clamp(40px,9vw,96px)/1 "Dela Gothic One",sans-serif;color:#fff}
+.ov .thanks{font:400 clamp(20px,3.4vw,32px)/1.3 "Dela Gothic One",sans-serif;color:#fff;margin:6px 0 10px}
 .ov p{margin:0;font-size:clamp(15px,2vw,20px);color:var(--mut)}
 .cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:start}
 .pane{background:var(--pane);border-radius:14px;padding:12px 14px}
@@ -48,7 +49,8 @@ h3{font:800 15px/1.3 "M PLUS Rounded 1c",sans-serif;margin:0 0 8px;color:var(--m
 .log li.future{opacity:.55}
 .log li.cur{background:var(--acc);color:#3a1206;opacity:1}
 .log li.cur time{color:#9e1b25}
-.log time{flex:none;width:3.6em}
+.log time{flex:none;width:3.6em;align-self:start}
+.log small{display:block;font-size:13px;opacity:.85;font-weight:500}
 .log time{font-weight:800;color:var(--acc)}
 @keyframes pop{from{opacity:0;transform:translateY(-6px)}}
 .ctrl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -71,6 +73,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     <div class="now"><b id="clock">19:22</b><div class="prog" id="prog"><i id="pf"></i></div><span id="what">ボリュームコース ×14</span></div>
     <div class="ov" id="ov" hidden>
       <h2>お開き!今夜の集計</h2>
+      <p class="thanks">企画してくださった方、ありがとうございます!</p>
       <div class="big" id="ovBig"></div>
       <p id="ovP"></p>
       <p id="ovC"></p>
@@ -108,36 +111,36 @@ const EV=[
   {t:'19:31',w:'(ノンアル)ライチジンジャー ×2',it:[['lychee',2]]},
   {t:'19:31',w:'レモン酎ハイ ×1',it:[['chuhai',1]]},
   {t:'19:32',w:'(ノンアル)サラトガクーラー ×1 ── これで14人全員の1杯目がそろった!',it:[['saratoga',1]],log:'(ノンアル)サラトガクーラー ×1'},
-  {t:'コース',w:'お造り盛り ×14',it:[['otsukuri',14]]},
+  {t:'コース',w:'生ハムと温玉のシーザーサラダ ×14',it:[['salad',14]],c:'さっぱりと美味しかった'},
   {t:'19:38',w:'生ビール 中 ×1',it:[['beer',1]]},
   {t:'19:42',w:'生ビール 中 ×3',it:[['beer',3]]},
-  {t:'コース',w:'生ハムと温玉のシーザーサラダ ×14',it:[['salad',14]]},
+  {t:'コース',w:'宮崎風チキン南蛮 ×14',it:[['nanban',14]],c:'マヨが多くかかってるところと少ないところがあって、取る人の好みで選べてよかった'},
   {t:'19:48',w:'レモン酎ハイ・二階堂(湯割り)・生ビール 中',it:[['chuhai',1],['yuwari',1,'二階堂'],['beer',1]]},
   {t:'19:50',w:'鍛高譚(水割り)・鍛高譚(湯割り)・生ビール 中',it:[['mizuwari',1,'鍛高譚'],['yuwari',1,'鍛高譚'],['beer',1]]},
+  {t:'コース',w:'お造り4種盛り合わせ ×14',it:[['otsukuri',14]],c:'まさか鶏料理のお店で刺身が出るとは。5切れずつあったので、シェアして食べた'},
   {t:'19:55',w:'生ビール 中 ×1',it:[['beer',1]]},
-  {t:'コース',w:'宮崎風チキン南蛮 ×14',it:[['nanban',14]]},
   {t:'19:58',w:'生ビール 中 ×1',it:[['beer',1]]},
-  {t:'コース',w:'枝豆 ×14',it:[['edamame',14]]},
+  {t:'コース',w:'軟骨入りさつま揚げ ×14',it:[['satsuma',14]],c:'大きな串料理だったと思う'},
   {t:'20:03',w:'二階堂(湯割り)・生ビール 中・レモン酎ハイ',it:[['yuwari',1,'二階堂'],['beer',1],['chuhai',1]]},
   {t:'20:04',w:'赤霧島(湯割り)・お冷 ×5・白岳(ロック)',it:[['yuwari',1,'赤霧島'],['water',5],['rock',1,'白岳']]},
+  {t:'コース',w:'焼鶏6種 ×14',it:[['kushi',14]],c:'砂ずりが出てきたはず。種類はそんなになかったような…'},
   {t:'20:09',w:'赤霧島(ソーダ割り)',it:[['soda',1,'赤霧島']]},
-  {t:'コース',w:'串盛り合わせ ×14',it:[['kushi',14]]},
   {t:'20:14',w:'(ノンアル)サラトガクーラー・(ノンアル)シャーリーテンプル',it:[['saratoga',1],['shirley',1]]},
   {t:'20:18',w:'生ビール 中 ×1',it:[['beer',1]]},
   {t:'20:19',w:'赤霧島(ソーダ割り)',it:[['soda',1,'赤霧島']]},
-  {t:'コース',w:'鶏の逸品料理 ×14',it:[['tori',14]]},
+  {t:'コース',w:'鶏ハラミの炭火焼ポン酢 ×14',it:[['harami',14]],c:'器にポン酢漬けの状態で出てきた。とても柔らかくて美味しかった'},
   {t:'20:21',w:'ラムネハイボール',it:[['ramune',1]]},
   {t:'20:22',w:'黒霧島(湯割り)',it:[['yuwari',1,'黒霧島']]},
   {t:'20:31',w:'レモン酎ハイ',it:[['chuhai',1]]},
   {t:'20:31',w:'赤霧島(ソーダ割り)',it:[['soda',1,'赤霧島']]},
   {t:'20:31',w:'(ノンアル)シャーリーテンプル・二階堂(湯割り)×2・鶯宿梅(ソーダ割り)',it:[['shirley',1],['yuwari',2,'二階堂'],['ume',1,'鶯宿梅']]},
-  {t:'コース',w:'せせりのスパイシー焼 ×14',it:[['seseri',14]]},
+  {t:'コース',w:'里芋の唐揚げ ×14',it:[['satoimo',14]],c:'揚げ物枠の登場。外はカリッと、中はホクホク'},
   {t:'20:37',w:'二階堂(ロック)',it:[['rock',1,'二階堂']]},
   {t:'20:41',w:'レモン酎ハイ',it:[['chuhai',1]]},
+  {t:'コース',w:'鶏釜飯 ×14',it:[['kamameshi',14]],c:'シメのごはん。釜飯は美味しい。多すぎない量なのもいい'},
   {t:'20:48',w:'赤霧島(湯割り)',it:[['yuwari',1,'赤霧島']]},
   {t:'20:51',w:'お冷 ×2・生ビール 中・(ノンアル)シャーリーテンプル・ハイボール 中',it:[['water',2],['beer',1],['shirley',1],['highball',1]]},
-  {t:'コース',w:'〆 ×14',it:[['shime',14]]},
-  {t:'コース',w:'デザート ×14',it:[['dessert',14]]}
+  {t:'コース',w:'デザート ×14',it:[['dessert',14]],c:'雪見だいふくみたいな、アイスをやわらかいもので包んだひと口デザート'}
 ];
 const TALLY=[
   {n:'生ビール 中',k:['beer'],c:'#f5a400'},
@@ -206,18 +209,19 @@ const DRAW={
     c.strokeStyle='#ff9bab';c.lineWidth=6;c.beginPath();c.moveTo(-20,6);c.quadraticCurveTo(-6,-2,6,8);c.stroke();blob(12,6,10,'#fff');blob(12,6,6,'#ffb300')},
   nanban(){plate();blob(-30,18,10,'#7ac94f');for(const[x,y]of[[-12,14],[6,10],[22,16],[-2,24]]){c.fillStyle='#c9802e';rr(x-11,y-8,22,16,7);c.fill()}
     c.strokeStyle='#fffbe8';c.lineWidth=5;c.beginPath();c.moveTo(-16,10);c.bezierCurveTo(0,0,8,22,28,10);c.stroke()},
-  edamame(){c.fillStyle='#e9e4d8';rr(-36,12,72,28,12);c.fill();
-    for(const[x,y,a]of[[-18,12,.4],[0,8,-.3],[16,14,.2],[-6,20,-.6],[20,2,.8]]){c.save();c.translate(x,y);c.rotate(a);c.fillStyle='#5fb33c';rr(-16,-6,32,12,6);c.fill();
-      for(const b of[-8,0,8])blob(b,0,4,'#7fd35a');c.restore()}},
   kushi(){plate(46,14,28);c.strokeStyle='#e8cfa0';c.lineWidth=3;
     for(let i=0;i<3;i++){const x=-24+i*24;c.beginPath();c.moveTo(x-14,30);c.lineTo(x+14,-30);c.stroke();for(let k=0;k<3;k++)blob(x-7+k*7,15-k*15,7,['#a4602a','#7a3f1a','#c27a34'][i])}},
-  tori(){plate();for(const[x,y]of[[-16,16],[2,10],[18,18],[0,24],[-6,8]])blob(x,y,10,'#b86a28');blob(-30,18,8,'#7ac94f');blob(30,14,7,'#ffe23a')},
-  seseri(){c.fillStyle='#2b2b2b';rr(-46,14,92,24,6);c.fill();c.fillStyle='#4a2b1a';rr(-40,4,80,20,8);c.fill();
-    for(const[x,y]of[[-24,8],[-6,4],[12,8],[28,4]]){c.fillStyle='#b3592a';rr(x-9,y-6,18,12,5);c.fill()}for(const[x,y]of[[-16,2],[4,10],[20,0],[-30,4]])blob(x,y,2.5,'#ff3b2f')},
-  shime(){steam();c.fillStyle='#3a1a10';c.beginPath();c.moveTo(-36,0);c.lineTo(36,0);c.quadraticCurveTo(34,40,0,42);c.quadraticCurveTo(-34,40,-36,0);c.fill();
-    c.fillStyle='#f4e8d0';c.beginPath();c.ellipse(0,0,36,9,0,0,7);c.fill();txt('〆','800 22px "M PLUS Rounded 1c",sans-serif','#ff6a5a',24)},
-  dessert(){c.strokeStyle='#fff';c.lineWidth=4;c.beginPath();c.moveTo(-28,8);c.quadraticCurveTo(0,36,28,8);c.stroke();c.beginPath();c.moveTo(0,30);c.lineTo(0,42);c.moveTo(-14,42);c.lineTo(14,42);c.stroke();
-    blob(-8,0,13,'#fff4e6');blob(9,-2,12,'#ffb3c7');blob(2,-14,6,'#d81b3a')}
+  satsuma(){plate(46,14,30);c.strokeStyle='#e8cfa0';c.lineWidth=4;c.beginPath();c.moveTo(-40,26);c.lineTo(40,-34);c.stroke();
+    for(const[x,y]of[[-22,12],[0,-4],[22,-20]]){blob(x,y,15,'#c98a3e');blob(x-3,y-3,10,'#dba35a');for(const[a,b]of[[-4,0],[4,4],[0,-6]])blob(x+a,y+b,2,'#f3e6c8')}},
+  harami(){c.fillStyle='#fff';c.beginPath();c.ellipse(0,26,42,14,0,0,7);c.fill();c.fillStyle='#2b2b3a';c.beginPath();c.moveTo(-40,0);c.lineTo(40,0);c.quadraticCurveTo(38,36,0,38);c.quadraticCurveTo(-38,36,-40,0);c.fill();
+    c.fillStyle='#6b3a1a';c.beginPath();c.ellipse(0,2,38,9,0,0,7);c.fill();for(const[x,y]of[[-18,-2],[0,-6],[18,-2],[-6,4]]){c.fillStyle='#a8683a';rr(x-10,y-6,20,12,5);c.fill();c.fillStyle='#2a140a';c.fillRect(x-6,y-1,12,2)}
+    for(const[x,y]of[[-10,-8],[12,-10],[24,2]])blob(x,y,3,'#7ac94f')},
+  satoimo(){plate();for(const[x,y]of[[-18,16],[0,10],[18,16],[-6,24],[10,26]]){blob(x,y,11,'#d9a548');blob(x-3,y-3,5,'#f0cc78')}c.fillStyle='#ffe23a';c.beginPath();c.moveTo(30,10);c.arc(30,10,10,-.3,1.6);c.fill()},
+  kamameshi(){c.fillStyle='#1d1d1d';c.beginPath();c.moveTo(-34,-4);c.lineTo(34,-4);c.quadraticCurveTo(32,38,0,40);c.quadraticCurveTo(-32,38,-34,-4);c.fill();
+    c.fillStyle='#333';c.beginPath();c.ellipse(0,8,46,7,0,0,7);c.fill();c.fillStyle='#f2e2b8';c.beginPath();c.ellipse(0,-4,32,8,0,0,7);c.fill();
+    for(const[x,y]of[[-14,-6],[6,-4],[16,-7]])blob(x,y,4,'#b8763a');blob(-2,-7,3,'#e86a2a');blob(-20,-3,2.5,'#5fae3b');
+    c.fillStyle='#b98a5a';rr(-30,-34,40,8,3);c.fill();c.save();c.rotate(-.35);c.fillStyle='#c99b68';rr(-12,-30,50,8,3);c.fill();c.restore();steam()},
+  dessert(){plate(40,12,30);for(const x of[-14,14]){c.fillStyle='#fffaf2';c.beginPath();c.ellipse(x,14,16,14,0,0,7);c.fill();c.fillStyle='#ffffff99';blob(x-5,8,4,'#ffffffcc');c.fillStyle='#f3e3cf';c.beginPath();c.ellipse(x,24,15,4,0,0,Math.PI);c.fill()}},
 };
 function sprite(k,x,y,s){c.save();c.translate(x,y);c.scale(s/100,s/100);c.lineJoin='round';c.lineCap='round';DRAW[k]();c.restore()}
 
@@ -261,8 +265,8 @@ let hero=null;
 function spawnEvent(e){
   const real=/^\d/.test(e.t);
   mark(ei-1);if(real)setClock(e.t);$('what').textContent=real?e.w:'コース料理:'+e.w;
-  const food=e.it.length&&e.it[0][1]===N;if(food)hero={k:e.it[0][0],name:e.w.replace(/ ×14$/,''),t:0};
-  let d=food?1500:0;
+  const food=e.it.length&&e.it[0][1]===N;const dur=e.c?5200:2200;if(food)hero={k:e.it[0][0],name:e.w.replace(/ ×14$/,''),c:e.c||'',t:0,dur};
+  let d=food?dur-700:0;
   for(const[k,n,brand]of e.it)for(const i of targetsFor(k,n)){const s=seats[i];if(ALC.has(k))s.pend++;
     items.push({k,seat:i,brand,x:s.x+(Math.random()-.5)*s.r*.4,y:-60-Math.random()*40,vy:0,state:'wait',t:-d,food:n===N,sz:sizeFor(s),sc:1,tm:e.t,tag:n===N?'':(NAME[k]||'').replace('{b}',brand||'')});d+=n===N?45:160}
 }
@@ -282,7 +286,7 @@ function step(dt){
   items=items.filter(it=>it.state!=='done');
   seats.forEach(s=>s.mouth=Math.max(0,s.mouth-dt));
   pops.forEach(p=>p.t+=dt);pops=pops.filter(p=>p.t<1100);
-  if(hero&&(hero.t+=dt)>2200)hero=null;
+  if(hero&&(hero.t+=dt)>hero.dur)hero=null;
   if(!items.length){wait-=dt;if(wait<=0){if(ei<EV.length){const e=EV[ei++];spawnEvent(e);wait=/^\d/.test(e.t)?1800:900}else summary()}}
 }
 function render(){
@@ -297,12 +301,18 @@ function render(){
     const f=Math.max(13,Math.min(16,VW/70));c.font=`800 ${f}px "M PLUS Rounded 1c",sans-serif`;
     const w=Math.max(c.measureText(it.tag).width,c.measureText(it.tm).width)+14,h=f*2.5,x=Math.min(VW-w/2-2,Math.max(w/2+2,it.x)),y=it.y-it.sz*.55-h/2;
     c.fillStyle='#000c';rr(x-w/2,y-h/2,w,h,8);c.fill();c.fillStyle='#ffd23f';c.fillText(it.tm,x,y-f*.6);c.fillStyle='#fff';c.fillText(it.tag,x,y+f*.6)}
-  if(hero){const t=hero.t,a=Math.min(1,t/250,(2200-t)/400),k=.6+.4*Math.min(1,t/300),S=Math.min(VW*.42,VH*.5);
+  if(hero){const t=hero.t,a=Math.min(1,t/250,(hero.dur-t)/400),k=.6+.4*Math.min(1,t/300),S=Math.min(VW*.4,VH*.42),cy=VH*.42;
     c.globalAlpha=Math.max(0,a);c.fillStyle='#0009';c.fillRect(0,0,VW,VH);
     const g=c.createRadialGradient(VW/2,VH*.5,10,VW/2,VH*.5,S);g.addColorStop(0,'#ffd23f55');g.addColorStop(1,'#ffd23f00');c.fillStyle=g;c.fillRect(0,0,VW,VH);
-    sprite(hero.k,VW/2,VH*.5,S*k);
-    const f=Math.max(20,Math.min(40,VW/24));c.font=`400 ${f}px "Dela Gothic One",sans-serif`;c.textAlign='center';c.textBaseline='middle';
-    c.lineWidth=6;c.strokeStyle='#3a0a0a';c.strokeText(hero.name,VW/2,VH*.5+S*.55*k);c.fillStyle='#fff';c.fillText(hero.name,VW/2,VH*.5+S*.55*k);c.globalAlpha=1}
+    sprite(hero.k,VW/2,cy,S*k);
+    const f=Math.max(20,Math.min(40,VW/24)),ny=cy+S*.55*k;c.font=`400 ${f}px "Dela Gothic One",sans-serif`;c.textAlign='center';c.textBaseline='middle';
+    c.lineWidth=6;c.strokeStyle='#3a0a0a';c.strokeText(hero.name,VW/2,ny);c.fillStyle='#fff';c.fillText(hero.name,VW/2,ny);
+    if(hero.c&&t>350){const g=Math.max(15,Math.min(22,VW/42)),mw=Math.min(VW-40,640);c.font=`800 ${g}px "M PLUS Rounded 1c",sans-serif`;
+      const ls=[];let cur='';for(const ch of hero.c){if(c.measureText(cur+ch).width>mw-28){ls.push(cur);cur=ch}else cur+=ch}ls.push(cur);
+      const bw=Math.min(mw,Math.max(...ls.map(l=>c.measureText(l).width))+28),bh=ls.length*g*1.5+16,by=ny+f*.8;
+      c.globalAlpha=Math.max(0,a)*Math.min(1,(t-350)/300);c.fillStyle='#fff6e6';rr(VW/2-bw/2,by,bw,bh,12);c.fill();
+      c.fillStyle='#3a1206';ls.forEach((l,i)=>c.fillText(l,VW/2,by+8+g*.75+i*g*1.5))}
+    c.globalAlpha=1}
   c.font=`800 ${Math.max(14,VW/60)}px "M PLUS Rounded 1c",sans-serif`;c.textAlign='center';c.textBaseline='alphabetic';c.lineWidth=4;c.strokeStyle='#3a0a0a';
   for(const p of pops){c.globalAlpha=Math.max(0,1-p.t/1100);const y=p.y-p.t*.03;c.strokeText(p.txt,p.x,y);c.fillStyle='#fff';c.fillText(p.txt,p.x,y)}
   c.globalAlpha=1;
@@ -316,7 +326,7 @@ function updTally(){
   $('tally').innerHTML=TALLY.map((t,i)=>`<div class="row"><span>${t.n}</span><div class="bar"><i style="width:${v[i]/mx*100}%;background:${t.c}"></i></div><b>${v[i]}</b></div>`).join('');
   $('alc').textContent=alc;$('per').textContent=(alc/N).toFixed(1);$('food').textContent=cnt.food||0;
 }
-$('log').innerHTML=EV.map((e,i)=>`<li><button data-i="${i}"><time>${e.t}</time><span>${e.log||e.w}</span></button></li>`).join('');
+$('log').innerHTML=EV.map((e,i)=>`<li><button data-i="${i}"><time>${e.t}</time><span>${e.log||e.w}${e.c?`<small>${e.c}</small>`:''}</span></button></li>`).join('');
 $('log').addEventListener('click',e=>{const b=e.target.closest('button');if(b)jumpTo(+b.dataset.i)});
 function mark(i){
   [...$('log').children].forEach((li,k)=>li.className=k<i?'':k===i?'cur':'future');
