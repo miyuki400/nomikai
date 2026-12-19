@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>nomikai</title>
-<meta name="claude:search" content="nomikai は居酒屋の注文履歴を再生する、眺めるだけの飲み会アニメーション。生ビールやレモン酎ハイ、焼酎の湯割り、ノンアル、お冷、コース料理が注文の時刻順に上から落ちてきて、テーブルに並んだ14人が飲んだり食べたりし、飲むほど顔が赤くなる。横には飲んだ杯数の集計と注文ログが出る。赤提灯と木のテーブルの居酒屋の画面。">
+<meta name="claude:search" content="nomikai は居酒屋の注文履歴を再生する、眺めるだけの飲み会アニメーション。生ビールやレモン酎ハイ、焼酎の湯割り、ノンアル、お冷、コース料理が注文の時刻順に上から落ちてきて、テーブルに並んだ14人が飲んだり食べたりし、飲むほど顔が赤くなる。横には飲んだ杯数の集計と、タップでその時刻から再生できる注文タイムラインが出る。赤提灯と木のテーブルの居酒屋の画面。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
 <style>
@@ -40,8 +40,15 @@ h3{font:800 15px/1.3 "M PLUS Rounded 1c",sans-serif;margin:0 0 8px;color:var(--m
 .total{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:15px;color:var(--mut)}
 .total strong{font:400 26px/1 "Dela Gothic One",sans-serif;color:var(--acc);margin-inline-end:4px}
 .log{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.log li{background:#0003;border-radius:10px;padding:5px 10px;font-size:15px;animation:pop .35s}
-.log time{font-weight:800;color:var(--acc);margin-inline-end:8px}
+.tl{max-height:420px;overflow-y:auto;scroll-behavior:smooth}
+.log li{background:#0003;border-radius:10px;padding:0;font-size:15px}
+.log button{all:unset;box-sizing:border-box;display:flex;gap:8px;width:100%;min-height:44px;align-items:center;padding:6px 10px;border-radius:10px;cursor:pointer;line-height:1.4}
+.log button:focus-visible{outline:3px solid #fff}
+.log li.future{opacity:.55}
+.log li.cur{background:var(--acc);color:#3a1206;opacity:1}
+.log li.cur time{color:#9e1b25}
+.log time{flex:none;width:3.6em}
+.log time{font-weight:800;color:var(--acc)}
 @keyframes pop{from{opacity:0;transform:translateY(-6px)}}
 .ctrl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 button{font:800 15px "M PLUS Rounded 1c",sans-serif;color:#3a1206;background:#ffffffd8;border:0;border-radius:12px;min-height:44px;padding:0 14px;cursor:pointer;box-shadow:0 3px 0 #0004}
@@ -49,20 +56,20 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 #0004}
 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .note{font-size:13px;color:var(--mut);margin:0}
 @media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}canvas{height:min(70svh,calc(100vw * 1.15))}}
-@media(prefers-reduced-motion:reduce){.row .bar i{transition:none}.log li{animation:none}}
+@media(prefers-reduced-motion:reduce){.row .bar i{transition:none}.tl{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header>
   <div class="lantern"></div><h1>nomikai</h1><div class="lantern"></div>
-  <p class="sub">職場の飲み会、注文履歴をそのまま再生中(20:52時点)</p>
+  <p class="sub">職場の飲み会、今夜の注文履歴をそのまま再生</p>
 </header>
 <main>
   <div class="stage">
     <canvas id="cv" aria-label="注文したものが上から落ちてきて14人が飲み食いするアニメーション"></canvas>
     <div class="now"><b id="clock">19:22</b><span id="what">ボリュームコース ×14</span></div>
     <div class="ov" id="ov" hidden>
-      <h2>20:52 時点の集計</h2>
+      <h2>お開き!今夜の集計</h2>
       <div class="big" id="ovBig"></div>
       <p id="ovP"></p>
       <p id="ovC"></p>
@@ -75,8 +82,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       <div class="total"><span><strong id="alc">0</strong>杯 アルコール</span><span><strong id="per">0</strong>杯 ひとりあたり</span><span><strong id="food">0</strong>皿 コース料理</span></div>
     </section>
     <section class="pane">
-      <h3>注文ログ</h3>
-      <ul class="log" id="log"></ul>
+      <h3>注文タイムライン(タップするとそこから再生)</h3>
+      <div class="tl" id="tl"><ul class="log" id="log"></ul></div>
     </section>
   </div>
   <div class="ctrl">
@@ -84,7 +91,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     <button id="fs">全画面</button>
     <button id="re">最初から</button>
   </div>
-  <p class="note">注文履歴のスクショに写っている分だけを再生してる。20:04〜20:09の間と、20:22の注文の続き(画面の端で切れてる)には、写ってない注文があるかもしれない。コース料理は19:22にまとめて注文が入っているだけで、実際に出てきた時間は分からないので、ドリンクの合間に順番に流している。誰が何を飲んだかも分からないので、席はてきとう。</p>
+  <p class="note">注文履歴のスクショに写っている分だけを再生してる。20:04〜20:09の間と、20:22の注文の続き(画面の端で切れてる)には、写ってない注文があるかもしれない。コース料理は19:22にまとめて注文が入っているので、出てきた時間は分からない。ドリンクの合間に順番に流している。誰が何を飲んだかも分からないので、席はてきとう。</p>
 </main>
 
 <script>
@@ -127,8 +134,8 @@ const EV=[
   {t:'20:41',w:'レモン酎ハイ',it:[['chuhai',1]]},
   {t:'20:48',w:'赤霧島(湯割り)',it:[['yuwari',1,'赤霧島']]},
   {t:'20:51',w:'お冷 ×2・生ビール 中・(ノンアル)シャーリーテンプル・ハイボール 中',it:[['water',2],['beer',1],['shirley',1],['highball',1]]},
-  {t:'このあと',w:'〆 ×14(たぶん)',it:[['shime',14]]},
-  {t:'このあと',w:'デザート ×14(たぶん)',it:[['dessert',14]]}
+  {t:'コース',w:'〆 ×14',it:[['shime',14]]},
+  {t:'コース',w:'デザート ×14',it:[['dessert',14]]}
 ];
 const TALLY=[
   {n:'生ビール 中',k:['beer'],c:'#f5a400'},
@@ -139,6 +146,8 @@ const TALLY=[
   {n:'お冷',k:['water'],c:'#b8ecff'}
 ];
 const SAY={drink:['ごくごく','ぷはー','うまい!','かんぱい!','しみる〜'],food:['もぐもぐ','うまっ','おいしい!','もぐ…'],water:['ふぅ…','生き返る','お冷最高'],na:['ごくごく','さっぱり!'],mystery:['なにこれ?','?']};
+const NAME={beer:'生ビール',chuhai:'レモン酎ハイ',yuwari:'{b} 湯割り',mizuwari:'{b} 水割り',rock:'{b} ロック',soda:'{b} ソーダ割り',ume:'{b} ソーダ割り',
+  ramune:'ラムネハイボール',highball:'ハイボール',lychee:'ライチジンジャー',saratoga:'サラトガクーラー',shirley:'シャーリーテンプル',water:'お冷'};
 const SPEEDS=[['まったり',.6],['ふつう',1],['はやい',1.8]];
 const HAIR=['#2b1b14','#1a1a1a','#4a2e1c','#3b2a20','#5c3b24','#222','#6b4a2e'];
 
@@ -249,10 +258,10 @@ function targetsFor(k,n){
 }
 function spawnEvent(e){
   const real=/^\d/.test(e.t);
-  log(e.t,e.log||e.w);if(real)$('clock').textContent=e.t;$('what').textContent=(real?'':e.t+':')+e.w;
+  mark(ei-1);if(real)$('clock').textContent=e.t;$('what').textContent=(real?'':e.t+':')+e.w;
   let d=0;
   for(const[k,n,brand]of e.it)for(const i of targetsFor(k,n)){const s=seats[i];if(ALC.has(k))s.pend++;
-    items.push({k,seat:i,brand,x:s.x+(Math.random()-.5)*s.r*.4,y:-60-Math.random()*40,vy:0,state:'wait',t:-d,food:n===N,sz:sizeFor(s),sc:1});d+=n===N?45:160}
+    items.push({k,seat:i,brand,x:s.x+(Math.random()-.5)*s.r*.4,y:-60-Math.random()*40,vy:0,state:'wait',t:-d,food:n===N,sz:sizeFor(s),sc:1,tm:e.t,tag:n===N?'':(NAME[k]||'').replace('{b}',brand||'')});d+=n===N?45:160}
 }
 function step(dt){
   if(phase==='summary'){ovT-=dt;$('ovC').textContent=`もう一回最初から… ${Math.max(0,Math.ceil(ovT/1000))}`;if(ovT<=0)restart();return}
@@ -270,7 +279,7 @@ function step(dt){
   items=items.filter(it=>it.state!=='done');
   seats.forEach(s=>s.mouth=Math.max(0,s.mouth-dt));
   pops.forEach(p=>p.t+=dt);pops=pops.filter(p=>p.t<1100);
-  if(!items.length){wait-=dt;if(wait<=0){if(ei<EV.length){spawnEvent(EV[ei++]);wait=900}else summary()}}
+  if(!items.length){wait-=dt;if(wait<=0){if(ei<EV.length){const e=EV[ei++];spawnEvent(e);wait=/^\d/.test(e.t)?1800:900}else summary()}}
 }
 function render(){
   c.setTransform(dp,0,0,dp,0,0);drawBg();
@@ -279,6 +288,11 @@ function render(){
     c.fillStyle='#7a4a2c';c.fillRect(0,s.ty,VW,s.rowH*.34+2);c.fillStyle='#a0663e';c.fillRect(0,s.ty,VW,6);
     for(const it of items)if(seats[it.seat].row===r&&(it.state==='sit'||it.state==='eat'))sprite(it.k,it.x,it.y,it.sz*it.sc)}
   for(const it of items)if(it.state==='fall')sprite(it.k,it.x,it.y,it.sz);
+  c.textAlign='center';c.textBaseline='middle';
+  for(const it of items)if(it.tag&&(it.state==='fall'||it.state==='sit')){
+    const f=Math.max(13,Math.min(16,VW/70));c.font=`800 ${f}px "M PLUS Rounded 1c",sans-serif`;
+    const w=Math.max(c.measureText(it.tag).width,c.measureText(it.tm).width)+14,h=f*2.5,x=Math.min(VW-w/2-2,Math.max(w/2+2,it.x)),y=it.y-it.sz*.55-h/2;
+    c.fillStyle='#000c';rr(x-w/2,y-h/2,w,h,8);c.fill();c.fillStyle='#ffd23f';c.fillText(it.tm,x,y-f*.6);c.fillStyle='#fff';c.fillText(it.tag,x,y+f*.6)}
   c.font=`800 ${Math.max(14,VW/60)}px "M PLUS Rounded 1c",sans-serif`;c.textAlign='center';c.textBaseline='alphabetic';c.lineWidth=4;c.strokeStyle='#3a0a0a';
   for(const p of pops){c.globalAlpha=Math.max(0,1-p.t/1100);const y=p.y-p.t*.03;c.strokeText(p.txt,p.x,y);c.fillStyle='#fff';c.fillText(p.txt,p.x,y)}
   c.globalAlpha=1;
@@ -292,15 +306,27 @@ function updTally(){
   $('tally').innerHTML=TALLY.map((t,i)=>`<div class="row"><span>${t.n}</span><div class="bar"><i style="width:${v[i]/mx*100}%;background:${t.c}"></i></div><b>${v[i]}</b></div>`).join('');
   $('alc').textContent=alc;$('per').textContent=(alc/N).toFixed(1);$('food').textContent=cnt.food||0;
 }
-function log(t,w){const li=document.createElement('li'),tm=document.createElement('time');tm.textContent=t;li.append(tm,w);$('log').prepend(li);while($('log').children.length>8)$('log').lastChild.remove()}
+$('log').innerHTML=EV.map((e,i)=>`<li><button data-i="${i}"><time>${e.t}</time><span>${e.log||e.w}</span></button></li>`).join('');
+$('log').addEventListener('click',e=>{const b=e.target.closest('button');if(b)jumpTo(+b.dataset.i)});
+function mark(i){
+  [...$('log').children].forEach((li,k)=>li.className=k<i?'':k===i?'cur':'future');
+  const cur=$('log').children[i],tl=$('tl');if(cur)tl.scrollTop=cur.offsetTop-tl.offsetTop-tl.clientHeight/2+cur.offsetHeight/2;
+}
+function jumpTo(i){
+  restart();
+  for(let j=0;j<i;j++){const e=EV[j];if(/^\d/.test(e.t))$('clock').textContent=e.t;
+    for(const[k,n]of e.it)for(const q of targetsFor(k,n)){const s=seats[q];
+      if(ALC.has(k)){s.drinks++;add(k)}else if(n===N)add('food');else if(k!=='mystery')add(k)}}
+  ei=i;wait=200;mark(i);
+}
 function summary(){
   phase='summary';ovT=14000;
   const beer=cnt.beer||0,alc=[...ALC].reduce((a,k)=>a+(cnt[k]||0),0);
   $('ovBig').textContent=`生ビール ${beer}杯`;
-  $('ovP').textContent=`アルコール合計 ${alc}杯、14人でひとりあたり約${(alc/N).toFixed(1)}杯。お冷は${cnt.water||0}杯。(写真に写ってる分だけ)`;
+  $('ovP').textContent=`アルコール合計 ${alc}杯、14人でひとりあたり約${(alc/N).toFixed(1)}杯。お冷は${cnt.water||0}杯。(注文履歴のスクショから数えた分)`;
   $('ov').hidden=false;
 }
-function restart(){makeSeats();layout();items=[];pops=[];cnt={};ei=0;wait=600;phase='play';$('ov').hidden=true;$('log').innerHTML='';$('clock').textContent='19:22';updTally()}
+function restart(){makeSeats();layout();items=[];pops=[];cnt={};ei=0;wait=600;phase='play';$('ov').hidden=true;$('clock').textContent='19:22';mark(0);updTally()}
 $('spd').onclick=()=>{spdI=(spdI+1)%SPEEDS.length;$('spd').textContent='速さ: '+SPEEDS[spdI][0]};
 $('fs').onclick=()=>{const d=document;(d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen?.())?.catch?.(()=>{})};
 $('re').onclick=restart;
