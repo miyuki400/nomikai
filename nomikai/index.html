@@ -55,14 +55,14 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <body>
 <header>
   <div class="lantern"></div><h1>nomikai</h1><div class="lantern"></div>
-  <p class="sub">職場の飲み会、注文履歴をそのまま再生中(20:40時点)</p>
+  <p class="sub">職場の飲み会、注文履歴をそのまま再生中(20:52時点)</p>
 </header>
 <main>
   <div class="stage">
     <canvas id="cv" aria-label="注文したものが上から落ちてきて14人が飲み食いするアニメーション"></canvas>
     <div class="now"><b id="clock">19:22</b><span id="what">ボリュームコース ×14</span></div>
     <div class="ov" id="ov" hidden>
-      <h2>20:40 時点の集計</h2>
+      <h2>20:52 時点の集計</h2>
       <div class="big" id="ovBig"></div>
       <p id="ovP"></p>
       <p id="ovC"></p>
@@ -84,13 +84,13 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     <button id="fs">全画面</button>
     <button id="re">最初から</button>
   </div>
-  <p class="note">注文履歴のスクショに写っている分だけを再生してる。20:31のもうひとつの注文は中身が写ってないので「?」として落ちてくる(集計には入れてない)。20:04〜20:09の間と20:21〜20:31の間にも、写ってない注文があるかもしれない。コース料理は19:22にまとめて注文が入っているだけで、実際に出てきた時間は分からないので、ドリンクの合間に順番に流している。誰が何を飲んだかも分からないので、席はてきとう。</p>
+  <p class="note">注文履歴のスクショに写っている分だけを再生してる。20:04〜20:09の間と、20:22の注文の続き(画面の端で切れてる)には、写ってない注文があるかもしれない。コース料理は19:22にまとめて注文が入っているだけで、実際に出てきた時間は分からないので、ドリンクの合間に順番に流している。誰が何を飲んだかも分からないので、席はてきとう。</p>
 </main>
 
 <script>
 {
 const N=14, NA=[3,8,12], NAK=new Set(['lychee','saratoga','shirley']);  // ノンアルを頼んだ3人の席(席は仮)
-const ALC=new Set(['beer','chuhai','yuwari','mizuwari','rock','soda','ramune','ume']);
+const ALC=new Set(['beer','chuhai','yuwari','mizuwari','rock','soda','ramune','ume','highball']);
 // 注文履歴(スクショから)。t=時刻、w=表示、it=[種類, 数, 焼酎の銘柄]
 const EV=[
   {t:'19:22',w:'ボリュームコース ×14(飲み放題つき)',it:[]},
@@ -118,11 +118,15 @@ const EV=[
   {t:'20:19',w:'赤霧島(ソーダ割り)',it:[['soda',1,'赤霧島']]},
   {t:'コース',w:'鶏の逸品料理 ×14',it:[['tori',14]]},
   {t:'20:21',w:'ラムネハイボール',it:[['ramune',1]]},
-  {t:'20:31',w:'??? 写真に写ってない注文',it:[['mystery',1]]},
+  {t:'20:22',w:'黒霧島(湯割り)',it:[['yuwari',1,'黒霧島']]},
+  {t:'20:31',w:'レモン酎ハイ',it:[['chuhai',1]]},
   {t:'20:31',w:'赤霧島(ソーダ割り)',it:[['soda',1,'赤霧島']]},
   {t:'20:31',w:'(ノンアル)シャーリーテンプル・二階堂(湯割り)×2・鶯宿梅(ソーダ割り)',it:[['shirley',1],['yuwari',2,'二階堂'],['ume',1,'鶯宿梅']]},
   {t:'コース',w:'せせりのスパイシー焼 ×14',it:[['seseri',14]]},
   {t:'20:37',w:'二階堂(ロック)',it:[['rock',1,'二階堂']]},
+  {t:'20:41',w:'レモン酎ハイ',it:[['chuhai',1]]},
+  {t:'20:48',w:'赤霧島(湯割り)',it:[['yuwari',1,'赤霧島']]},
+  {t:'20:51',w:'お冷 ×2・生ビール 中・(ノンアル)シャーリーテンプル・ハイボール 中',it:[['water',2],['beer',1],['shirley',1],['highball',1]]},
   {t:'このあと',w:'〆 ×14(たぶん)',it:[['shime',14]]},
   {t:'このあと',w:'デザート ×14(たぶん)',it:[['dessert',14]]}
 ];
@@ -130,7 +134,7 @@ const TALLY=[
   {n:'生ビール 中',k:['beer'],c:'#f5a400'},
   {n:'焼酎',k:['yuwari','mizuwari','rock','soda'],c:'#f3e2b5'},
   {n:'レモン酎ハイ',k:['chuhai'],c:'#c8ec4f'},
-  {n:'ハイボール・梅酒',k:['ramune','ume'],c:'#7fd0ff'},
+  {n:'ハイボール・梅酒',k:['ramune','ume','highball'],c:'#7fd0ff'},
   {n:'ノンアル',k:['lychee','saratoga','shirley'],c:'#ff9bbf'},
   {n:'お冷',k:['water'],c:'#b8ecff'}
 ];
@@ -181,6 +185,7 @@ const DRAW={
   ume(){tallGlass('#f7d58acc');for(const[x,y]of[[-10,20],[8,-6],[4,26]])blob(x,y,3,'#fff');blob(0,30,9,'#c9a02a');blob(-3,27,3,'#f6e7a8')},
   ramune(){tallGlass('#9fe3ffcc');for(const[x,y]of[[-10,20],[6,0],[10,30],[-6,-12]])blob(x,y,3,'#fff');blob(20,-40,11,'#e6fbff');c.strokeStyle='#5cc8f0';c.lineWidth=3;c.stroke()},
   shirley(){tallGlass('#ff5a7acc');ice([[-6,-4,.3],[7,16,-.2]]);c.strokeStyle='#4a8a2a';c.lineWidth=3;c.beginPath();c.moveTo(14,-50);c.quadraticCurveTo(18,-60,26,-62);c.stroke();blob(12,-44,9,'#d0102e')},
+  highball(){tallGlass('#e8b04acc');ice([[-6,-8,.3],[8,8,-.2],[-4,24,.4]]);for(const[x,y]of[[10,26],[-10,6]])blob(x,y,3,'#fff6d0')},
   water(){tallGlass('#bfe9ff88',-18);txt('水','800 26px "M PLUS Rounded 1c",sans-serif','#0b4f7a',14)},
   mystery(){c.strokeStyle='#fff';c.lineWidth=4;c.setLineDash([8,6]);rr(-26,-40,52,82,8);c.stroke();c.setLineDash([]);txt('?','400 56px "Dela Gothic One",sans-serif','#ffd23f',4)},
   zensai(){c.fillStyle='#0003';rr(-48,18,96,24,6);c.fill();c.fillStyle='#fbf7ef';rr(-48,14,96,24,6);c.fill();blob(-28,16,10,'#5fae3b');blob(0,14,11,'#f08a3c');blob(28,16,10,'#8a5a2b')},
