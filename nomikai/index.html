@@ -106,11 +106,11 @@ const ALC=new Set(['beer','chuhai','yuwari','mizuwari','rock','soda','ramune','u
 // 注文履歴(スクショから)。t=時刻、w=表示、it=[種類, 数, 焼酎の銘柄]
 const EV=[
   {t:'19:22',w:'ボリュームコース ×14(飲み放題つき)',it:[]},
-  {t:'コース',w:'前菜3種 ×14',it:[['zensai',14]]},
   {t:'19:31',w:'生ビール 中 ×10',it:[['beer',10]]},
   {t:'19:31',w:'(ノンアル)ライチジンジャー ×2',it:[['lychee',2]]},
   {t:'19:31',w:'レモン酎ハイ ×1',it:[['chuhai',1]]},
   {t:'19:32',w:'(ノンアル)サラトガクーラー ×1 ── これで14人全員の1杯目がそろった!',it:[['saratoga',1]],log:'(ノンアル)サラトガクーラー ×1'},
+  {t:'コース',w:'前菜3種 ×14',it:[['zensai',14]],c:'おしゃれな器に、横に3つ並んで入っていた。乾杯のビールと一緒に美味しくいただきました'},
   {t:'コース',w:'生ハムと温玉のシーザーサラダ ×14',it:[['salad',14]],c:'さっぱりと美味しかった'},
   {t:'19:38',w:'生ビール 中 ×1',it:[['beer',1]]},
   {t:'19:42',w:'生ビール 中 ×3',it:[['beer',3]]},
@@ -202,7 +202,9 @@ const DRAW={
   highball(){tallGlass('#e8b04acc');ice([[-6,-8,.3],[8,8,-.2],[-4,24,.4]]);for(const[x,y]of[[10,26],[-10,6]])blob(x,y,3,'#fff6d0')},
   water(){tallGlass('#bfe9ff88',-18);txt('水','800 26px "M PLUS Rounded 1c",sans-serif','#0b4f7a',14)},
   mystery(){c.strokeStyle='#fff';c.lineWidth=4;c.setLineDash([8,6]);rr(-26,-40,52,82,8);c.stroke();c.setLineDash([]);txt('?','400 56px "Dela Gothic One",sans-serif','#ffd23f',4)},
-  zensai(){c.fillStyle='#0003';rr(-48,18,96,24,6);c.fill();c.fillStyle='#fbf7ef';rr(-48,14,96,24,6);c.fill();blob(-28,16,10,'#5fae3b');blob(0,14,11,'#f08a3c');blob(28,16,10,'#8a5a2b')},
+  zensai(){c.fillStyle='#0003';rr(-50,20,100,22,8);c.fill();c.fillStyle='#2f2f35';rr(-50,14,100,22,8);c.fill();c.strokeStyle='#c9a24a';c.lineWidth=2;rr(-46,17,92,16,6);c.stroke();
+    for(const[x,col,top]of[[-30,'#5fae3b','#8fd36a'],[0,'#f08a3c','#ffc27a'],[30,'#8a5a2b','#c98a4e']]){c.fillStyle='#fbf7ef';c.beginPath();c.moveTo(x-14,4);c.lineTo(x+14,4);c.quadraticCurveTo(x+12,22,x,22);c.quadraticCurveTo(x-12,22,x-14,4);c.fill();
+      blob(x,4,9,col);blob(x-2,1,4,top)}},
   otsukuri(){plate(46,18,24);blob(-6,18,14,'#f4f4f4');c.fillStyle='#3fae4a';c.beginPath();c.ellipse(-28,14,8,16,.6,0,7);c.fill();
     for(let i=0;i<4;i++){c.fillStyle=i%2?'#ff8f5a':'#c8102e';c.save();c.translate(-4+i*12,12);c.rotate(.5);rr(-6,-12,12,24,5);c.fill();c.restore()}},
   salad(){plate(44,18,24,'#fff');for(const[x,y,col]of[[-24,14,'#6cc04a'],[-8,8,'#9bd96a'],[14,12,'#5aa83a'],[26,18,'#86cc5a'],[0,20,'#6cc04a']])blob(x,y,12,col);
