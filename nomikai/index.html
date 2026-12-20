@@ -68,6 +68,14 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 #0004}
 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .about{margin:0 0 14px;padding:10px 12px;border-radius:10px;background:#fff6e61a;font-size:15px;line-height:1.7}
 .about b{display:block;margin-top:4px;color:var(--acc)}
+.making{display:grid;gap:10px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.nums div{background:#0003;border-radius:10px;padding:10px 12px}
+.nums strong{display:block;font:400 32px/1.1 "Dela Gothic One",sans-serif;color:var(--acc)}
+.nums span{font-size:14px;color:var(--mut)}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.steps li{display:flex;gap:10px;background:#0003;border-radius:10px;padding:6px 10px;font-size:15px}
+.steps time{flex:none;width:4.6em;font-weight:800;color:var(--acc)}
 .note{font-size:13px;color:var(--mut);margin:0}
 @media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}canvas{height:min(66svh,calc(100vw * 1.2))}}
 @media(prefers-reduced-motion:reduce){.row .bar i{transition:none}.tl{scroll-behavior:auto}}
@@ -114,6 +122,18 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     <button id="re">最初から</button>
   </div>
   <p class="note">注文履歴のスクショに写っている分だけを再生してる。20:04〜20:09の間と、20:22の注文の続き(画面の端で切れてる)には、写ってない注文があるかもしれない。コース料理は19:22にまとめて注文が入っているので、出てきた時間は分からない。ドリンクの合間に順番に流している。誰が何を飲んだかも分からないので、席はてきとう。</p>
+  <section class="pane making">
+    <h3>このアプリができるまで</h3>
+    <div class="nums">
+      <div><strong>約21分</strong><span>飲み会の最中(19:41〜20:54)に、AIが作業していた時間</span></div>
+      <div><strong>約7.6分</strong><span>そのうち、テストや保存などのコマンドを動かしていた時間</span></div>
+      <div><strong>約35分</strong><span>翌日までの仕上げも含めた作業時間の合計(コマンドは約14分)</span></div>
+    </div>
+    <p class="note">作業時間は、指示を受けてからAIが返事を終えるまでの時間を、会話の記録から足し合わせたもの。返事を待っていた時間は入っていない。合計はこのまとめを書く前までの分。</p>
+    <h3>AIへの指示のまとめ</h3>
+    <ol class="steps"><li><time>19:41</time><span>「nomikai」という名前で、落ちもの系の飲み会ドリンクゲームを作って</span></li><li><time>19:57</time><span>見るだけのゲームにして。職場のメンバー(ケアマネ・相談員・歯科医師・療法士・ドライバー・清掃・IT担当など)が楽しめる要素を入れて</span></li><li><time>20:08</time><span>注文履歴のスクショを参考に、上から落ちてきて下でみんなが食べるだけのシンプルなものに</span></li><li><time>20:41</time><span>注文履歴の続きのスクショを追加(20:52にもう一度追加)</span></li><li><time>21:59〜</time><span>GitHubにマージして、GitHub PagesのURLで開けるように</span></li><li><time>翌1:46</time><span>途中経過の表記をなくして。〆とデザートは確かにあった。何時に頼んだものかを分かりやすく</span></li><li><time>翌1:55</time><span>時刻を分かりやすく、提灯はなしで上は軽く。料理は真ん中にドーンと</span></li><li><time>翌2:29</time><span>実際に出た料理と感想を表示。最後に企画してくれた方へのお礼</span></li><li><time>翌2:44</time><span>前菜3種の感想を追加</span></li><li><time>翌2:53</time><span>終わっても自動で再開しない。速さの調整と、押している間の早送り。時計のイラストも</span></li><li><time>翌14:20</time><span>早送りボタンを右上に控えめに。アプリの説明文を追加。料理の感想は2行に収まるように</span></li><li><time>翌14:26</time><span>作業時間と、指示のまとめをページの一番下に</span></li></ol>
+    <p class="note">ほかに「(mainに)マージして」を6回。</p>
+  </section>
 </main>
 
 <script>
