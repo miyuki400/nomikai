@@ -18,7 +18,7 @@ h1{font:400 clamp(26px,4vw,34px)/1.05 "Dela Gothic One",sans-serif;margin:0;colo
 .sub{margin:0;color:var(--mut);font-size:14px}
 main{max-width:1240px;margin:0 auto;padding:12px 16px 20px;display:grid;gap:14px}
 .stage{position:relative;border-radius:16px;overflow:hidden;background:#1a0c07;box-shadow:inset 0 0 0 3px #6b3f27,0 10px 30px #0006}
-.now{position:absolute;left:16px;top:12px;right:16px;display:grid;gap:8px;justify-items:start;pointer-events:none}
+.now{position:absolute;left:16px;top:12px;right:72px;display:grid;gap:8px;justify-items:start;pointer-events:none}
 .now b{font:400 clamp(40px,8vw,84px)/1 "Dela Gothic One",sans-serif;color:var(--acc);text-shadow:0 3px 0 #000a}
 .top{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
 #ana{width:clamp(48px,7vw,80px);height:auto;flex:none;filter:drop-shadow(0 3px 0 #000a)}
@@ -26,8 +26,8 @@ main{max-width:1240px;margin:0 auto;padding:12px 16px 20px;display:grid;gap:14px
 .tc{display:flex;gap:8px;align-items:center;pointer-events:auto}
 .tc select{font:800 15px "M PLUS Rounded 1c",sans-serif;color:#3a1206;background:#ffffffd8;border:0;border-radius:12px;min-height:44px;padding:0 10px}
 .tc select:focus-visible{outline:3px solid #fff;outline-offset:2px}
-#ff{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-#ff.on{background:var(--acc)}
+#ff{position:absolute;top:10px;right:10px;background:#0008;color:#fff6e6cc;font-size:13px;font-weight:800;box-shadow:none;border:1px solid #ffffff33;padding:0 12px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#ff.on{background:var(--acc);color:#3a1206}
 @media(max-width:600px){#ff span{display:none}}
 #what{font:800 clamp(15px,2.2vw,22px)/1.35 "M PLUS Rounded 1c",sans-serif;background:#000b;border-radius:10px;padding:4px 12px}
 .prog{width:min(100%,520px);height:8px;margin-bottom:20px;border-radius:4px;background:#ffffff26;position:relative}
@@ -66,6 +66,8 @@ h3{font:800 15px/1.3 "M PLUS Rounded 1c",sans-serif;margin:0 0 8px;color:var(--m
 button{font:800 15px "M PLUS Rounded 1c",sans-serif;color:#3a1206;background:#ffffffd8;border:0;border-radius:12px;min-height:44px;padding:0 14px;cursor:pointer;box-shadow:0 3px 0 #0004}
 button:active{transform:translateY(2px);box-shadow:0 1px 0 #0004}
 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.about{margin:0 0 14px;padding:10px 12px;border-radius:10px;background:#fff6e61a;font-size:15px;line-height:1.7}
+.about b{display:block;margin-top:4px;color:var(--acc)}
 .note{font-size:13px;color:var(--mut);margin:0}
 @media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}canvas{height:min(66svh,calc(100vw * 1.2))}}
 @media(prefers-reduced-motion:reduce){.row .bar i{transition:none}.tl{scroll-behavior:auto}}
@@ -83,9 +85,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       <svg id="ana" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="46" fill="#fff6e6" stroke="#ffd23f" stroke-width="6"/><g id="ticks"></g>
         <line id="hh" y2="-23" stroke="#3a1206" stroke-width="7" stroke-linecap="round"/><line id="mh" y2="-35" stroke="#9e1b25" stroke-width="4.5" stroke-linecap="round"/><circle r="4.5" fill="#3a1206"/></svg>
       <b id="clock">19:22</b>
-      <div class="tc"><select id="spd" aria-label="再生の速さ"><option value="0">まったり</option><option value="1" selected>ふつう</option><option value="2">はやい</option></select>
-        <button id="ff" aria-label="押している間だけ早送り">▶▶<span> 押してる間 早送り</span></button></div>
+      <div class="tc"><select id="spd" aria-label="再生の速さ"><option value="0">まったり</option><option value="1" selected>ふつう</option><option value="2">はやい</option></select></div>
     </div><div class="prog" id="prog"><i id="pf"></i></div><span id="what">ボリュームコース ×14</span></div>
+    <button id="ff" aria-label="押している間だけ早送り">▶▶<span> 長押しで早送り</span></button>
     <div class="ov" id="ov" hidden>
       <h2>お開き!今夜の集計</h2>
       <p class="thanks">企画してくださった方、ありがとうございます!</p>
@@ -102,6 +104,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       <div class="total"><span><strong id="alc">0</strong>杯 アルコール</span><span><strong id="per">0</strong>杯 ひとりあたり</span><span><strong id="food">0</strong>皿 コース料理</span></div>
     </section>
     <section class="pane">
+      <p class="about">このアプリは、飲み会の最中にAIエージェント(Claude Code)に「飲み会のゲームを作って」と、注文履歴のスクショと一緒に頼んだら、みんなが飲んでいる間にせっせと作ってくれたものです。「こんな料理食べてたな」「これは私が飲んだやつ」「この料理、AI間違えてない?」と思い出しながら楽しんでもらえたら嬉しいです。<b>この下が実際の注文履歴ですよ!</b></p>
       <h3>注文タイムライン(タップするとそこから再生)</h3>
       <div class="tl" id="tl"><ul class="log" id="log"></ul></div>
     </section>
@@ -124,14 +127,14 @@ const EV=[
   {t:'19:31',w:'(ノンアル)ライチジンジャー ×2',it:[['lychee',2]]},
   {t:'19:31',w:'レモン酎ハイ ×1',it:[['chuhai',1]]},
   {t:'19:32',w:'(ノンアル)サラトガクーラー ×1 ── これで14人全員の1杯目がそろった!',it:[['saratoga',1]],log:'(ノンアル)サラトガクーラー ×1'},
-  {t:'コース',w:'前菜3種 ×14',it:[['zensai',14]],c:'おしゃれな器に、横に3つ並んで入っていた。乾杯のビールと一緒に美味しくいただきました'},
+  {t:'コース',w:'前菜3種 ×14',it:[['zensai',14]],c:'おしゃれな器に3つ並んで登場。乾杯のビールと一緒にいただきました'},
   {t:'コース',w:'生ハムと温玉のシーザーサラダ ×14',it:[['salad',14]],c:'さっぱりと美味しかった'},
   {t:'19:38',w:'生ビール 中 ×1',it:[['beer',1]]},
   {t:'19:42',w:'生ビール 中 ×3',it:[['beer',3]]},
-  {t:'コース',w:'宮崎風チキン南蛮 ×14',it:[['nanban',14]],c:'マヨが多くかかってるところと少ないところがあって、取る人の好みで選べてよかった'},
+  {t:'コース',w:'宮崎風チキン南蛮 ×14',it:[['nanban',14]],c:'マヨの多いところ・少ないところを、好みで選べてよかった'},
   {t:'19:48',w:'レモン酎ハイ・二階堂(湯割り)・生ビール 中',it:[['chuhai',1],['yuwari',1,'二階堂'],['beer',1]]},
   {t:'19:50',w:'鍛高譚(水割り)・鍛高譚(湯割り)・生ビール 中',it:[['mizuwari',1,'鍛高譚'],['yuwari',1,'鍛高譚'],['beer',1]]},
-  {t:'コース',w:'お造り4種盛り合わせ ×14',it:[['otsukuri',14]],c:'まさか鶏料理のお店で刺身が出るとは。5切れずつあったので、シェアして食べた'},
+  {t:'コース',w:'お造り4種盛り合わせ ×14',it:[['otsukuri',14]],c:'まさか鶏料理店で刺身とは。5切れずつ、みんなでシェア'},
   {t:'19:55',w:'生ビール 中 ×1',it:[['beer',1]]},
   {t:'19:58',w:'生ビール 中 ×1',it:[['beer',1]]},
   {t:'コース',w:'軟骨入りさつま揚げ ×14',it:[['satsuma',14]],c:'大きな串料理だったと思う'},
@@ -142,7 +145,7 @@ const EV=[
   {t:'20:14',w:'(ノンアル)サラトガクーラー・(ノンアル)シャーリーテンプル',it:[['saratoga',1],['shirley',1]]},
   {t:'20:18',w:'生ビール 中 ×1',it:[['beer',1]]},
   {t:'20:19',w:'赤霧島(ソーダ割り)',it:[['soda',1,'赤霧島']]},
-  {t:'コース',w:'鶏ハラミの炭火焼ポン酢 ×14',it:[['harami',14]],c:'器にポン酢漬けの状態で出てきた。とても柔らかくて美味しかった'},
+  {t:'コース',w:'鶏ハラミの炭火焼ポン酢 ×14',it:[['harami',14]],c:'ポン酢漬けで器に入って登場。とても柔らかくて美味しかった'},
   {t:'20:21',w:'ラムネハイボール',it:[['ramune',1]]},
   {t:'20:22',w:'黒霧島(湯割り)',it:[['yuwari',1,'黒霧島']]},
   {t:'20:31',w:'レモン酎ハイ',it:[['chuhai',1]]},
@@ -154,7 +157,7 @@ const EV=[
   {t:'コース',w:'鶏釜飯 ×14',it:[['kamameshi',14]],c:'シメのごはん。釜飯は美味しい。多すぎない量なのもいい'},
   {t:'20:48',w:'赤霧島(湯割り)',it:[['yuwari',1,'赤霧島']]},
   {t:'20:51',w:'お冷 ×2・生ビール 中・(ノンアル)シャーリーテンプル・ハイボール 中',it:[['water',2],['beer',1],['shirley',1],['highball',1]]},
-  {t:'コース',w:'デザート ×14',it:[['dessert',14]],c:'雪見だいふくみたいな、アイスをやわらかいもので包んだひと口デザート'}
+  {t:'コース',w:'デザート ×14',it:[['dessert',14]],c:'アイスをやわらかく包んだ、雪見だいふくみたいなひと口デザート'}
 ];
 const TALLY=[
   {n:'生ビール 中',k:['beer'],c:'#f5a400'},
